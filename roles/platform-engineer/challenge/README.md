@@ -88,7 +88,7 @@ A submission succeeds once every asset is in `primary` and in each of its partne
 
 ## Your Task
 
-Working within **8 hours**, adapt the service to the requirements above. You may not get through all of the changes in that time. That is ok. Choose an implementation order and build enough to show your technical work. For any of the requirements not implemented, describe in `NOTES.md` your design and technical thinking: how would you build it, main issues/concerns, potential tradeoffs, etc. See [Deliverables](#deliverables).
+Working within **8 hours**, adapt the service to the requirements above. You may not get through all of the changes in that time. That is ok. Choose an implementation order which reflects how you would approach these changes for a real system (focused on the listed requirements) and build enough to show your technical work. For any of the requirements not implemented, describe in `NOTES.md` your design and technical thinking: how would you build it, main issues/concerns, potential tradeoffs, etc. See [Deliverables](#deliverables).
 
 ## What We're Looking For
 
