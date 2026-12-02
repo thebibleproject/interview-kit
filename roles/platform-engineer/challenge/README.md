@@ -1,6 +1,6 @@
 # Media Processing Service Challenge
 
-Extend an existing media processing service to support multiple partners and changing delivery destinations. Spend no more than **8 hours** on this challenge; prioritize the core flow and document unfinished work.
+Extend an existing media processing service to support multiple partners and changing delivery destinations. Spend no more than **8 hours** on this challenge, including all of the deliverables in [Deliverables](#deliverables).
 
 ## Table of Contents
 
@@ -9,7 +9,6 @@ Extend an existing media processing service to support multiple partners and cha
     - [Submission State](#submission-state)
     - [Expected Scale](#expected-scale)
 - [Your Task](#your-task)
-    - [Must-Haves](#must-haves)
 - [What We're Looking For](#what-were-looking-for)
 - [Scope and Constraints](#scope-and-constraints)
 - [Getting Started](#getting-started)
@@ -33,7 +32,7 @@ It currently supports:
 
 Source files live on the content team's shared drive, which the service's machine mounts as its videos directory. A submission names a file by its path relative to that directory, and the service reads the file from there. Clients run on other machines and reach the service only through its HTTP API.
 
-The service's code is in `src/`. [`DESIGN.md`](DESIGN.md) is the previous team's design doc. It lists the service's three endpoints and describes the lifecycle of a submission, the data model, the decisions they made, and the limits they knew about. Read both before changing anything.
+The service's code is in `src/`. [`DESIGN.md`](DESIGN.md) is the previous team's design doc. It lists the service's three endpoints and describes the lifecycle of a submission, the data model, the decisions they made, and the limits they knew about.
 
 > [!NOTE]
 > We care about how you work with a system you didn't design, not the depth of your media processing expertise. `external/` contains local stand-ins for every media tool and third-party service. See [`external/README.md`](external/README.md).
@@ -79,7 +78,7 @@ Your organization wants to share its videos with more partners. Each new partner
 
 ### Submission State
 
-A submission succeeds once every asset is in `primary` and in each of its partner's required destinations. You decide what a submission's state means when its partner's destinations change after it was submitted. Write the decision down.
+A submission succeeds once every asset is in `primary` and in each of its partner's required destinations. You decide what a submission's state means when its partner's destinations change after it was submitted.
 
 ### Expected Scale
 
@@ -89,26 +88,19 @@ A submission succeeds once every asset is in `primary` and in each of its partne
 
 ## Your Task
 
-Start by reading the existing implementation and `DESIGN.md`. Adapt the service to the requirements above.
-
-### Must-Haves
-
-1. A partner can set its destinations, and a new submission is delivered to `primary` and to each of that partner's destinations.
-2. A submission's state follows each destination's `required` flag, and its status shows every asset at every destination.
-3. When a partner adds a destination, the videos already sent to that partner are delivered there. If you stop the process partway through and start it again, delivery resumes without redoing finished work.
-4. A database written by the current service still works after your change.
-
-Work within about **8 hours**. If you do not finish, explain what works, what remains, and what you would tackle next in `NOTES.md`.
+Working within **8 hours**, adapt the service to the requirements above. You may not get through all of the changes in that time. That is ok. Choose an implementation order and build enough to show your technical work. For any of the requirements not implemented, describe in `NOTES.md` your design and technical thinking: how would you build it, main issues/concerns, potential tradeoffs, etc. See [Deliverables](#deliverables).
 
 ## What We're Looking For
 
-The new requirements invalidate some of the decisions, invariants, and assumptions that went into the design of the existing system. We want to see how you interact with that existing system and adapt it to the new requirements - what you keep, what you change, and why.
+We are looking for insight into your technical thinking and decision making, as well as for a sample of your technical work.
+
+The new requirements invalidate some of the decisions, invariants, and assumptions that went into the design of the existing system. We want to see how you interact with the existing system and adapt it to the new requirements - what you keep, what you change, and why.
 
 We will focus on:
 
 - How well you understand the existing system and identify assumptions that no longer hold.
-- The reliability and maintainability of your changes, supported by focused tests.
-- How clearly you explain tradeoffs, prioritization, and a safe migration approach.
+- The reliability and maintainability of your changes.
+- How clearly you explain constraints, tradeoffs, and prioritization.
 
 ## Scope and Constraints
 
@@ -154,16 +146,14 @@ Larger files take longer to transcribe and upload. Each store keeps a full copy 
 ## Deliverables
 
 1. Your source code, with instructions for running it, as a git repository that includes your commit history.
-2. Tests for the parts you think matter most.
-3. A 3-5 minute casual video explaining the key aspects of how you thought about the work and what you chose to prioritize. We're looking for thoughtful but casual communication, not significant polish or scripting. Just take a few minutes to talk to us a little bit about your work as if you were describing it to another member of your team. Be thoughtful, but don't over-index on this specific deliverable.
-4. A clear and detailed `NOTES.md` that covers:
-    1. a brief overview of what you changed to support the new requirements
-    2. the lifecycle of a submission after your change
-    3. a description of how your system handles a partner adding a new storage destination
-    4. what you would change before running this in production at scale
-    5. what you would do with more time - how did you prioritize your time, and what do you think is the next right task for this project?
-    6. which AI tools you used, how you used them, and what you used them for - we're looking for thoughtful engagement on the topic and awareness both of what you gain and what you lose when using AI tooling for development tasks. Additionally, we're looking to hire for human expertise, experience, and nuance - we're considering hiring you, not your agent.
-    7. any feedback you may have on the challenge - what was clear, what was missing, and what would make it better - We're interested in real thoughtful critique - to succeed in this role, you'll need to offer opinions and feedback clearly, generously, and thoughtfully. Take this as your first opportunity to do so. We're looking to build a team that makes us better, not one that accepts "good enough" or blindly agrees with the status quo.
+2. A 3-5 minute casual video explaining the key aspects of how you thought about the work and what you chose to prioritize. We're looking for thoughtful but casual communication, not significant polish or scripting. Just take a few minutes to talk to us a little bit about your work as if you were describing it to another member of your team. Be thoughtful, but don't over-index on this specific deliverable.
+3. A clear and detailed `NOTES.md` that covers:
+    1. A brief overview of what you changed to support the new requirements.
+    2. For each requirement you didn't implement, your thinking and design for how you would implement it. Include any notable concerns, constraints, and tradeoffs that come to mind.
+    3. What you would change before running this system in production at scale.
+    4. What you would do with more time. How did you prioritize your time and what would you do next? What would you change about the system and/or implementation?
+    5. Which AI tools you used, how you used them, and what you used them for. We are looking for thoughtful engagement on the topic and awareness both of what you gain and what you lose when using AI tooling for development tasks. Additionally, we're looking to hire for human expertise, experience, and nuance - we're considering hiring you, not your agent.
+    6. Any feedback you may have on the challenge - what was clear, what was missing, and what would make it better. We're interested in real thoughtful critique. To succeed in this role, you'll need to offer opinions and feedback clearly, generously, and thoughtfully - take this as your first opportunity to do so. We're looking to build a team that makes us better, not one that accepts "good enough" or blindly agrees with the status quo.
 
 ## How to Submit Your Work
 
