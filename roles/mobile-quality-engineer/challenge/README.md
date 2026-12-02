@@ -1,4 +1,4 @@
-# Bible Study Notebook: end-to-end tests
+# Challenge: Bible Study Notebook App E2E Tests
 
 End-to-end tests for the Bible Study Notebook Android app, written with [Maestro](https://maestro.dev).
 
